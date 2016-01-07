@@ -65,7 +65,7 @@ I have heard some good things about Rethink but have not tried it out yet. Mongo
 * [Ava](https://github.com/sindresorhus/ava)
 * Karma?
 
-These options are not mutually exclusive. We should come up with a strong set of standards for the testing stack.
+These options are not mutually exclusive. We should come up with a strong set of standards for the testing stack. Check out [Gleb's thoughts](https://glebbahmutov.com/blog/picking-javascript-testing-framework/). 
 
 ## Other Topics
 
