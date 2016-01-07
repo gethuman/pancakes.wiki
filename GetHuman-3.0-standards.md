@@ -67,6 +67,13 @@ I have heard some good things about Rethink but have not tried it out yet. Mongo
 
 These options are not mutually exclusive. We should come up with a strong set of standards for the testing stack. Check out [Gleb's thoughts](https://glebbahmutov.com/blog/picking-javascript-testing-framework/). 
 
+#### Build Tooling
+
+* Gulp
+* npm + webpack
+
+Basically, the trend now is to avoid using Gulp and just have most build scripts through simple npm scripts.
+
 ## Other Topics
 
 There are a number of areas where we don't need a standard across the organization, but it would be good for us to look at possibilities and discuss such as:
