@@ -1,12 +1,6 @@
-## Overview
+## Discussion
 
 As of January, 2016 there is a standard tech stack at GetHuman based on Pancakes, but there are also a number of other projects which use different standards and technologies. Much of this is by design as we try out the next generation of JavaScript tech. The purpose of this page is to identify all the different possibilities for GetHuman 3.0 standards that will be used across the board. Around April of 2016 once our new apps (i.e. Radar and G) are in production, we make decisions as a team. But before then, we should start tracking everything and add/update this wiki as we go.
-
-#### Language
-
-* JavaScript
-
-This is probably the area of least discussion. GetHuman <3 JS.
 
 #### Front-end Web Framework
 
@@ -39,6 +33,18 @@ Like the web frameworks, this could potentially be an area where we want to allo
 
 Babel is clearly the best transpiler, but this is really more of a question of whether or not we want to use TypeScript. I can easily make the argument on either side of this, so I think it will help to compare G vs Radar when they are in production.
 
+#### Build and Deploy
+
+* Chef
+* Docker
+
+We use Chef now, but are considering moving to Docker. I am interested in Docker because it will make our dev environments more consistent (with each other and with prod), will make it easier to shift between different cloud providers in order to optimize costs and uptime, and it gets us out of writing Ruby code.
+
+#### CI
+
+* Drone
+* Codeship
+
 #### Hosting
 
 * AWS
@@ -46,17 +52,32 @@ Babel is clearly the best transpiler, but this is really more of a question of w
 
 Assuming we eventually move to docker, we should be able to switch between hosting environments pretty easily.
 
-#### Database (system of record)
+#### Database
 
 * MongoDB
 * RethinkDB
 
 I have heard some good things about Rethink but have not tried it out yet. Mongo has been pretty good for us so far. We could make a change here, but this is probably much lower on the list of refactorings than everything else.
 
-## 3.0 Standards
+#### Testing
+
+* Mocha w Chai vs Jasmine
+* [Ava](https://github.com/sindresorhus/ava)
+* Karma?
+
+These options are not mutually exclusive. We should come up with a strong set of standards for the testing stack.
+
+## Other Topics
+
+There are a number of areas where we don't need a standard across the organization, but it would be good for us to look at possibilities and discuss such as:
+
+* Immutability vs Reactivity - More than likely we will end up treating certain things in an immutable way and other things more reactive, but it will be good to discuss this in depth. For example, I have seen different implementations of Redux with a slant toward more of each of these.
+
+## Standards
 
 As we make decisions, we can move things from the possibilities above down here to the standards. These standards below can be changed, but it is what we will most likely use moving forward.
 
+* JavaScript - The area of least discussion needed. GetHuman <3 JS.
 * Webpack - It seems like we are all fans and JSPM doesn't really provide any extra benefits.
 * Angular 2 DI - I am a huge fan of pure functional programming (and we will use the principles wherever possible), but I just honestly don't know how you could create a good full stack JS app without DI unless you duplicate a lot of code all over the place. We can open this up for discussion if alternatives are identified.
 * Firebase - I sort of like the model we have in place for G with Firebase just being used to notify the client there has been an update. Unless we want to change this approach, Firebase is probably the best solution for us moving forward.
